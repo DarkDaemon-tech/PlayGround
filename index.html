@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#102c35" />
+  <title>Wildbound — Field Notes</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wildbound home"><span class="brand-mark">✦</span><span>WILDBOUND</span></a>
+      <div class="top-note"><span class="live-dot"></span> FIELD JOURNAL <span class="top-divider">/</span> <span id="regionLabel">SUNMEADOW</span></div>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♪ <span>Sound on</span></button>
+    </header>
+    <main class="layout">
+      <section class="game-column">
+        <div class="game-heading"><div><div class="eyebrow">A LITTLE WORLD, WAITING</div><h1>Find your wild.</h1></div><div class="day-chip"><span>☀</span> DAY 01 <i>•</i> CLEAR</div></div>
+        <div class="screen-frame">
+          <div class="screen-topline"><span><b class="signal"></b> FIELD CAM</span><span id="screenCoords">MEADOW PATH</span><span class="battery"><i></i><i></i><i></i><i></i></span></div>
+          <div class="canvas-wrap"><canvas id="game" width="480" height="320" aria-label="Wildbound pixel adventure game"></canvas><div class="screen-vignette"></div><div id="toast" class="toast"></div></div>
+          <div class="screen-bottom"><span><kbd>▲</kbd><kbd>◀</kbd><kbd>▼</kbd><kbd>▶</kbd> MOVE</span><span><kbd>Z</kbd> TALK / ACTION</span><span><kbd>X</kbd> JOURNAL</span></div>
+        </div>
+        <div class="play-controls">
+          <div class="left-controls"><button class="dpad d-up" data-key="ArrowUp" aria-label="Move up">▲</button><button class="dpad d-left" data-key="ArrowLeft" aria-label="Move left">◀</button><button class="dpad d-center" aria-hidden="true">·</button><button class="dpad d-right" data-key="ArrowRight" aria-label="Move right">▶</button><button class="dpad d-down" data-key="ArrowDown" aria-label="Move down">▼</button></div>
+          <div class="control-tip"><span class="tip-icon">✧</span><span>Wander through the grass.<br/><b>You never know who you'll meet.</b></span></div>
+          <div class="action-controls"><button class="action-button action-x" data-key="x">X</button><button class="action-button action-z" data-key="z">Z</button><small>JOURNAL&nbsp;&nbsp;&nbsp; ACTION</small></div>
+        </div>
+        <div class="mobile-actions"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button><button data-key="z">TALK / ACT</button><button data-key="x">JOURNAL</button></div>
+      </section>
+      <aside class="journal">
+        <div class="journal-title"><div><div class="eyebrow">YOUR FIELD JOURNAL</div><h2>Expedition log</h2></div><button id="journalButton" class="dots" aria-label="Open field journal">···</button></div>
+        <div class="trainer-card"><div class="trainer-avatar"><span>☺</span><i></i></div><div class="trainer-copy"><strong>Rookie naturalist</strong><span>Day one · Sunmeadow</span><div class="xp-track"><i></i></div></div><div class="rank">01</div></div>
+        <div class="section-label">YOUR COMPANIONS <span id="teamCount">01 / 06</span></div>
+        <div id="teamList" class="team-list"></div>
+        <div class="section-label sightings-label">FIELD SIGHTINGS <span id="sightingCount">00 SEEN</span></div>
+        <div id="dexGrid" class="dex-grid"></div>
+        <div class="quest-card"><div class="quest-icon">✦</div><div><div class="quest-label">TODAY'S LITTLE QUEST</div><strong>Meet the meadowfolk</strong><span id="questProgress">Talk to the guide near the path.</span></div><span class="quest-arrow">↗</span></div>
+        <div class="journal-footer"><span><b>✧</b> 3 regions to explore</span><span>MENU <kbd>X</kbd></span></div>
+      </aside>
+    </main>
+    <footer class="page-footer"><span>MADE FOR THE LONG WAY HOME</span><span>WILDBOUND FIELD GUIDE <b>NO. 001</b></span><span>© YOUR NEXT ADVENTURE</span></footer>
+  </div>
+  <div id="modalRoot"></div>
+  <script src="game.js"></script>
+</body>
+</html>
